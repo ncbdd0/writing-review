@@ -49,4 +49,5 @@
   document.open();document.write('<!doctype html>'+doc.documentElement.outerHTML);document.close();
  }
  form.addEventListener('submit',async e=>{e.preventDefault();button.disabled=true;input.disabled=true;status.textContent='正在验证密码…';try{await unlock(input.value)}catch(err){status.textContent=err.message||'打开失败，请稍后重试。';input.value='';input.disabled=false;button.disabled=false;input.focus()}});
+ button.disabled=false;button.textContent='解锁内容 →';
 })();
